@@ -17,3 +17,13 @@ Flashing example for this keyboard:
 **Reset Key**: Hold down the key located at *K000*, which programmed as *Esc* while plugging in the keyboard.
 
 See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
+
+## docker 编译烧写
+
+```shell
+git clone --depth 1 --recurse-submodules https://github.com/qmk/qmk_firmware.git
+cd qmk_firmware
+sudo util/docker_build.sh akko/5087:default
+# 通电前长按左上角 Esc 键进入 boot 刷机模式
+qmk flash ./akko_5087_default.bin
+```
